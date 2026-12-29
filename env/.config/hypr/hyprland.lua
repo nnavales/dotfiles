@@ -172,8 +172,8 @@ hl.config({
 
 	decoration = {
 		rounding = 8,
-		active_opacity = 0.97, -- transparency 0.98 when active
-		inactive_opacity = 0.97,
+		active_opacity = 0.98, -- transparency 0.98 when active
+		inactive_opacity = 0.98,
 
 		shadow = {
 			enabled = false,
@@ -198,7 +198,7 @@ hl.config({
 hl.curve("out", { type = "bezier", points = { { 0.22, 0.8 }, { 0.2, 1 } } })
 hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
 
-hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "out" })
+hl.animation({ leaf = "global", enabled = false })
 
 hl.animation({ leaf = "windowsIn", enabled = true, speed = 3.5, bezier = "out", style = "popin 96%" })
 hl.animation({ leaf = "windowsOut", enabled = true, speed = 3, bezier = "out", style = "popin 96%" })

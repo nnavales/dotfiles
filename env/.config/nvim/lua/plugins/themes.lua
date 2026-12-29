@@ -8,6 +8,7 @@ return {
 		lazy = false,
 		priority = 1000,
 		opts = {
+			variant = "petrol",
 			dim = false,
 			borders = true,
 			styles = {

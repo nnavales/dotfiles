@@ -11,30 +11,29 @@ onboarding = false
 name = "terminal"
 
 [theme.custom]
+overlay0       = "#9AABAD"
+subtext0       = "#9aabad"
+text           = "#C8D4D5"
+accent         = "#93B4BD"
 
-overlay0       = "#8A9698"
-subtext0       = "#8a9698"
-text           = "#D3D9DA"
-accent         = "#A8BEC2"
+sidebar_bg     = "#162123"
+active_row_bg  = "#243437"
+selection_bg   = "#22454A"
 
-sidebar_bg     = "#1C1F21"
-active_row_bg  = "#2A2F32"
-selection_bg   = "#394B5B"
+panel_bg       = "#162123"
+surface0       = "#162123"
+overlay1       = "#9AABAD"
 
-panel_bg       = "#1C1F21"
-surface0       = "#1C1F21"
-overlay1       = "#8A9698"
+surface1       = "#22454A"
+surface_dim    = "#162123"
 
-surface1       = "#394B5B"
-surface_dim    = "#1C1F21"
-
-green          = "#ACEAFE"
+green          = "#B9F2FF"
 yellow         = "#BFBAFA"
-teal           = "#89E28E"
-red            = "#F7ABD1"
-mauve          = "#a8bec2"
-blue           = "#79BCF6"
-peach          = "#E3B341"
+teal           = "#87D4A4"
+red            = "#E9ACC9"
+mauve          = "#93b4bd"
+blue           = "#2AA5B5"
+peach          = "#E0CB7E"
 
 
 [keys]
@@ -114,7 +113,7 @@ sidebar_collapsed_mode = "hidden"
 sidebar_width = 26
 sidebar_min_width = 26
 sidebar_max_width = 26
-mouse_capture = false 
+mouse_capture = true
 copy_on_select = true
 confirm_close = false
 prompt_new_tab_name = false
