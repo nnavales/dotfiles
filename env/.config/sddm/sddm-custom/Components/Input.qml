@@ -222,7 +222,7 @@ Column {
 
             text: config.ForceLastUser == "true" ? selectUser.currentText : null
             color: config.LoginFieldTextColor
-            font.bold: true
+            font.weight: Font.Medium
             font.capitalization: config.AllowUppercaseLettersInUsernames == "false" ? Font.AllLowercase : Font.MixedCase
             placeholderText: config.TranslatePlaceholderUsername || textConstants.userName
             placeholderTextColor: config.PlaceholderTextColor
@@ -351,7 +351,7 @@ Column {
             anchors.centerIn: parent
             horizontalAlignment: TextInput.AlignHCenter
             
-            font.bold: true
+            font.weight: Font.Medium
             color: config.PasswordFieldTextColor
             focus: config.PasswordFocus == "true" ? true : false
             echoMode: passwordIcon.checked ? TextInput.Normal : TextInput.Password
@@ -424,7 +424,7 @@ Column {
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
 
-                font.bold: true
+                font.weight: Font.Medium
                 font.pointSize: root.font.pointSize
                 font.family: root.font.family
                 color: config.LoginButtonTextColor

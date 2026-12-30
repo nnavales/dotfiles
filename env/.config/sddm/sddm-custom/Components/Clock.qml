@@ -29,7 +29,7 @@ Column {
         anchors.horizontalCenter: parent.horizontalCenter
 
         font.pointSize: root.font.pointSize * 6.5
-        font.bold: true
+        font.weight: Font.Medium
         color: config.TimeTextColor
         renderType: Text.QtRendering
 
@@ -45,7 +45,7 @@ Column {
         
         color: config.DateTextColor
         font.pointSize: root.font.pointSize * 1.5
-        font.bold: true
+        font.weight: Font.Medium
         renderType: Text.QtRendering
 
         function updateTime() {
