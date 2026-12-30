@@ -37,8 +37,36 @@ if [ ! -L "$CURRENT_LINK" ]; then
 fi
 ln -sfn "$THEME_DIR" "$CURRENT_LINK"
 
+# Render per-app files from palette.json.
+if [ -x "$HOME/.local/libexec/theme-render" ]; then
+    "$HOME/.local/libexec/theme-render" "$THEME_DIR"
+fi
+
 # Symlinks (apps without include support).
 ln -sf "$CURRENT_LINK/eza.yaml" "$HOME/.config/eza/theme.yaml"
+ln -sf "$CURRENT_LINK/rofi.rasi" "$HOME/.config/rofi/colors.rasi"
+ln -sf "$CURRENT_LINK/yazi-theme.toml" "$HOME/.config/yazi/theme.toml"
+ln -sf "$CURRENT_LINK/dunstrc" "$HOME/.config/dunst/dunstrc"
+ln -sf "$CURRENT_LINK/waybar-style.css" "$HOME/.config/waybar/style.css"
+mkdir -p "$HOME/.config/btop/themes"
+ln -sf "$CURRENT_LINK/btop.theme" "$HOME/.config/btop/themes/current.theme"
+
+# Herdr (no config include support): inject the theme block into config.toml.
+if [ -f "$THEME_DIR/herdr.toml" ] && [ -f "$HOME/.config/herdr/config.toml" ]; then
+    python3 - "$THEME_DIR/herdr.toml" "$HOME/.config/herdr/config.toml" <<'PY'
+import sys, re
+theme = open(sys.argv[1]).read().rstrip() + '\n'
+cfg = open(sys.argv[2]).read()
+# Replace from [theme] up to [keys] (next top-level section).
+new, n = re.subn(r'(?ms)^\[theme\].*?(?=^\[keys\])', theme + '\n', cfg, count=1)
+if n:
+    open(sys.argv[2], 'w').write(new)
+else:
+    # No existing [theme] block; prepend before [keys] or append.
+    new2, n2 = re.subn(r'(?m)^\[keys\]', theme + '\n[keys]', cfg, count=1)
+    open(sys.argv[2], 'w').write(new2 if n2 else cfg + '\n' + theme)
+PY
+fi
 
 # Native theme dirs.
 mkdir -p "$HOME/.config/opencode/themes"
@@ -49,5 +77,10 @@ if command -v bat >/dev/null 2>&1; then
     bat cache --build >/dev/null
 fi
 
-# Live reload of running apps (waybar reloads itself via reload_style_on_change).
+# Live reload of running apps.
 pkill -SIGUSR1 kitty 2>/dev/null || true # kitty hot-reloads its config
+touch "$HOME/.config/alacritty/alacritty.toml" 2>/dev/null || true # alacritty live-reloads on config change
+command -v herdr >/dev/null 2>&1 && herdr server reload-config >/dev/null 2>&1 || true
+command -v dunstctl >/dev/null 2>&1 && dunstctl reload >/dev/null 2>&1 || true
+pkill -SIGUSR2 waybar 2>/dev/null || true # reload waybar style
+hyprctl reload >/dev/null 2>&1 || true

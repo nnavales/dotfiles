@@ -1,0 +1,32 @@
+# Generated from kitty.conf
+[colors.primary]
+background = "#2D353B"
+foreground = "#D3C6AA"
+
+[colors.cursor]
+text = "#2D353B"
+cursor = "#D3C6AA"
+
+[colors.selection]
+text = "#D3C6AA"
+background = "#543A48"
+
+[colors.normal]
+black = "#343F44"
+red = "#E67E80"
+green = "#A7C080"
+yellow = "#DBBC7F"
+blue = "#7FBBB3"
+magenta = "#D699B6"
+cyan = "#83C092"
+white = "#D3C6AA"
+
+[colors.bright]
+black = "#4F585E"
+red = "#E67E80"
+green = "#A7C080"
+yellow = "#DBBC7F"
+blue = "#7FBBB3"
+magenta = "#D699B6"
+cyan = "#83C092"
+white = "#D3C6AA"

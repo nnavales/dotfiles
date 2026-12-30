@@ -1,0 +1,46 @@
+{
+  "name": "paradise",
+  "style": {
+    "hyprland": {
+      "rounding": 8,
+      "gaps_in": 6,
+      "gaps_out": 12,
+      "border_size": 1
+    },
+    "dunst": {
+      "corner_radius": 8,
+      "origin": "bottom-right",
+      "offset": "(0, 0)"
+    },
+    "rofi": {
+      "radius": 8
+    }
+  },
+  "ui": {
+    "bg": "#181a1c",
+    "bg2": "#161719",
+    "bg3": "#17191b",
+    "select": "#33383d",
+    "border": "#303234",
+    "fg": "#dce5e5",
+    "fg2": "#848a8b",
+    "accent": "#eca25c",
+    "red": "#e66b80",
+    "green": "#5fc878",
+    "yellow": "#eca25c",
+    "blue": "#a1deea",
+    "magenta": "#5aa6e6",
+    "orange": "#eca25c",
+    "cyan": "#5fd3bb"
+  },
+  "opacity": {
+    "waybar": {
+      "bar_bg": 0.25,
+      "tooltip_bg": 0.35
+    },
+    "hyprland": {
+      "window_active": 0.98,
+      "window_inactive": 0.98
+    }
+  }
+}

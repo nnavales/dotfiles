@@ -1,0 +1,46 @@
+{
+  "name": "onedark",
+  "style": {
+    "hyprland": {
+      "rounding": 8,
+      "gaps_in": 6,
+      "gaps_out": 12,
+      "border_size": 1
+    },
+    "dunst": {
+      "corner_radius": 8,
+      "origin": "bottom-right",
+      "offset": "(0, 0)"
+    },
+    "rofi": {
+      "radius": 8
+    }
+  },
+  "ui": {
+    "bg": "#282c34",
+    "bg2": "#24282f",
+    "bg3": "#262a32",
+    "select": "#393f4a",
+    "border": "#383c45",
+    "fg": "#abb2bf",
+    "fg2": "#707680",
+    "accent": "#d19a66",
+    "red": "#e86671",
+    "green": "#98c379",
+    "yellow": "#e5c07b",
+    "blue": "#61afef",
+    "magenta": "#c678dd",
+    "orange": "#e5c07b",
+    "cyan": "#56b6c2"
+  },
+  "opacity": {
+    "waybar": {
+      "bar_bg": 0.25,
+      "tooltip_bg": 0.35
+    },
+    "hyprland": {
+      "window_active": 0.98,
+      "window_inactive": 0.98
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "tokyonight",
+  "style": {
+    "hyprland": {
+      "rounding": 8,
+      "gaps_in": 6,
+      "gaps_out": 12,
+      "border_size": 1
+    },
+    "dunst": {
+      "corner_radius": 8,
+      "origin": "bottom-right",
+      "offset": "(0, 0)"
+    },
+    "rofi": {
+      "radius": 8
+    }
+  },
+  "ui": {
+    "bg": "#1a1b26",
+    "bg2": "#171822",
+    "bg3": "#191a24",
+    "select": "#283457",
+    "border": "#2e303f",
+    "fg": "#c0caf5",
+    "fg2": "#757b98",
+    "accent": "#73daca",
+    "red": "#f7768e",
+    "green": "#9ece6a",
+    "yellow": "#e0af68",
+    "blue": "#7aa2f7",
+    "magenta": "#bb9af7",
+    "orange": "#ff9e64",
+    "cyan": "#7dcfff"
+  },
+  "opacity": {
+    "waybar": {
+      "bar_bg": 0.25,
+      "tooltip_bg": 0.35
+    },
+    "hyprland": {
+      "window_active": 0.98,
+      "window_inactive": 0.98
+    }
+  }
+}

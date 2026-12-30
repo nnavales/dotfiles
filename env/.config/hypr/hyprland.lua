@@ -27,6 +27,13 @@ local menu = "~/.local/libexec/menu"
 local browser = "zen-browser"
 local fileManager = terminal .. " -o window_padding_width='0 0 0 0' -e yazi"
 
+-- Theme colors (generated from colors/current/palette.json).
+local colors_file = os.getenv("HOME") .. "/.config/colors/current/hypr.lua"
+local ok_colors, C = pcall(dofile, colors_file)
+if not ok_colors then
+	C = { accent_rgba = "rgba(a1deeaff)", accent_inactive_rgba = "rgba(a1deea00)", shadow_rgba = "rgba(1b1b1bee)", rounding = 8, gaps_in = 6, gaps_out = 12, border_size = 1, window_active = 0.98, window_inactive = 0.98 }
+end
+
 -- Autoexec programs.
 hl.on("hyprland.start", function()
 	hl.exec_cmd(
@@ -42,12 +49,12 @@ hl.on("hyprland.start", function()
 end)
 
 -- Workspace rules.
-hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 12, gaps_in = 6 })
-hl.workspace_rule({ workspace = "f[1]", gaps_out = 12, gaps_in = 6 })
+hl.workspace_rule({ workspace = "w[tv1]", gaps_out = C.gaps_out, gaps_in = C.gaps_in })
+hl.workspace_rule({ workspace = "f[1]", gaps_out = C.gaps_out, gaps_in = C.gaps_in })
 hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, border_size = 0 })
-hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, rounding = 8 })
+hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, rounding = C.rounding })
 hl.window_rule({ match = { float = false, workspace = "f[1]" }, border_size = 0 })
-hl.window_rule({ match = { float = false, workspace = "f[1]" }, rounding = 8 })
+hl.window_rule({ match = { float = false, workspace = "f[1]" }, rounding = C.rounding })
 
 -- Opacity overrides.
 hl.window_rule({ match = { class = "zen" }, opacity = "1.0 override" })
@@ -65,14 +72,14 @@ hl.window_rule({
 	match = { class = "zen.webapp-3d2d2c3a-3d12-4ef6-af79-4cfa14017caa" },
 	workspace = "special:chat silent",
 	border_size = 1,
-	border_color = "rgba(a1deeaff)",
+	border_color = C.accent_rgba,
 	opacity = "1.0 override",
 })
 hl.window_rule({
 	match = { class = "zen.webapp-3d0e37d8-2840-4b3a-8b49-02fdf12e2ac0" },
 	workspace = "special:music silent",
 	border_size = 1,
-	border_color = "rgba(a1deeaff)",
+	border_color = C.accent_rgba,
 	opacity = "1.0 override",
 })
 
@@ -89,12 +96,12 @@ hl.bind(mainMod .. " + GRAVE", function()
 	waybar_visible = not waybar_visible
 	if waybar_visible then
 		-- Waybar visible: use normal gaps, border, and rounding.
-		hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 12, gaps_in = 6 })
-		hl.workspace_rule({ workspace = "f[1]", gaps_out = 12, gaps_in = 6 })
+		hl.workspace_rule({ workspace = "w[tv1]", gaps_out = C.gaps_out, gaps_in = C.gaps_in })
+		hl.workspace_rule({ workspace = "f[1]", gaps_out = C.gaps_out, gaps_in = C.gaps_in })
 		hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, border_size = 0 })
-		hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, rounding = 8 })
+		hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, rounding = C.rounding })
 		hl.window_rule({ match = { float = false, workspace = "f[1]" }, border_size = 0 })
-		hl.window_rule({ match = { float = false, workspace = "f[1]" }, rounding = 8 })
+		hl.window_rule({ match = { float = false, workspace = "f[1]" }, rounding = C.rounding })
 	else
 		-- Waybar hidden: use no gaps, border, or rounding.
 		hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
@@ -158,12 +165,12 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- Looks and feel.
 hl.config({
 	general = {
-		gaps_in = 6,
-		gaps_out = 12,
-		border_size = 1,
+		gaps_in = C.gaps_in,
+		gaps_out = C.gaps_out,
+		border_size = C.border_size,
 		col = {
-			active_border = "rgba(a1deeaff)",
-			inactive_border = "rgba(a1deea00)",
+			active_border = C.accent_rgba,
+			inactive_border = C.accent_inactive_rgba,
 		},
 		resize_on_border = false,
 		allow_tearing = false,
@@ -171,15 +178,15 @@ hl.config({
 	},
 
 	decoration = {
-		rounding = 8,
-		active_opacity = 0.98, -- transparency 0.98 when active
-		inactive_opacity = 0.98,
+		rounding = C.rounding,
+		active_opacity = C.window_active,
+		inactive_opacity = C.window_inactive,
 
 		shadow = {
 			enabled = false,
 			range = 4,
 			render_power = 3,
-			color = "rgba(1b1b1bee)",
+			color = C.shadow_rgba,
 		},
 
 		blur = {

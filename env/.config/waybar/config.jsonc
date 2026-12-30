@@ -45,8 +45,8 @@
     },
 
     "clock": {
-        "format": "{:%d %b %H:%M}",
-        "format-alt": "{:%A %d %B %Y}",
+        "format": "{:%d   %b   %H:%M}",
+        "format-alt": "{:%A   %d   %B   %Y}",
         "tooltip": false,
         "interval": 30
     },

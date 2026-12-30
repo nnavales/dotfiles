@@ -1,0 +1,748 @@
+#!/usr/bin/env python3
+import json, os, sys
+
+theme_dir = sys.argv[1]
+pal_path = os.path.join(theme_dir, 'palette.json')
+if not os.path.exists(pal_path):
+    sys.exit(0)
+
+p = json.load(open(pal_path))
+ui = p['ui']
+op = p.get('opacity', {})
+op_waybar = op.get('waybar', op)
+op_hypr = op.get('hyprland', op)
+style = p.get('style', {})
+hy = style.get('hyprland', {})
+du = style.get('dunst', {})
+ro = style.get('rofi', {})
+rounding = hy.get('rounding', 8)
+gaps_in = hy.get('gaps_in', 6)
+gaps_out = hy.get('gaps_out', 12)
+border_size = hy.get('border_size', 1)
+dunst_radius = du.get('corner_radius', 0)
+dunst_origin = du.get('origin', 'bottom-right')
+dunst_offset = du.get('offset', '(0, 0)')
+rofi_radius = ro.get('radius', 10)
+
+def g(k, default=''):
+    return ui.get(k, default)
+
+bg = g('bg'); bg2 = g('bg2'); bg3 = g('bg3')
+select = g('select'); border = g('border')
+fg = g('fg'); fg2 = g('fg2')
+accent = g('accent'); red = g('red'); green = g('green')
+yellow = g('yellow'); blue = g('blue'); magenta = g('magenta')
+orange = g('orange'); cyan = g('cyan')
+
+def hex_rgb(h):
+    h=h.lstrip('#'); return tuple(int(h[i:i+2],16) for i in (0,2,4))
+
+def rgba(h, a):
+    r,gv,b = hex_rgb(h); return f'rgba({r}, {gv}, {b}, {a})'
+
+def hypr_rgba(h, alpha='ff'):
+    return f'rgba({h.lstrip("#")}{alpha})'
+
+# rofi
+rofi = f"""* {{
+  bg:           {bg};
+  bg-alt:       {bg2};
+  bg-selected:  {select};
+  fg:           {fg};
+  fg-muted:     {fg2};
+  border:       {border};
+  cyan:         {accent};
+  red:          {red};
+  radius:       {rofi_radius}px;
+  radius-sm:    {max(0, rofi_radius - 4)}px;
+}}
+"""
+open(os.path.join(theme_dir,'rofi.rasi'),'w').write(rofi)
+
+# hypr (variables consumed by hyprland/hyprlock source)
+hypr = f"""$bg = rgb({bg.lstrip('#')})
+$bgAlpha = {hypr_rgba(bg, 'ee')}
+$bg2 = rgb({bg2.lstrip('#')})
+$fg = rgb({fg.lstrip('#')})
+$fgAlpha = {hypr_rgba(fg, 'ee')}
+$accent = rgb({accent.lstrip('#')})
+$accentAlpha = {hypr_rgba(accent, 'ff')}
+$accentInactive = {hypr_rgba(accent, '00')}
+$border = rgb({border.lstrip('#')})
+$red = rgb({red.lstrip('#')})
+$rounding = {rounding}
+$gaps_in = {gaps_in}
+$gaps_out = {gaps_out}
+$border_size = {border_size}
+$window_active = {op_hypr.get('window_active', 0.98)}
+$window_inactive = {op_hypr.get('window_inactive', 0.98)}
+"""
+open(os.path.join(theme_dir,'hypr.conf'),'w').write(hypr)
+
+# hypr.lua (for hyprland lua config)
+hypr_lua = f"""return {{
+  bg = "{bg}",
+  bg2 = "{bg2}",
+  fg = "{fg}",
+  accent = "{accent}",
+  border = "{border}",
+  red = "{red}",
+  accent_rgba = "rgba({accent.lstrip('#')}ff)",
+  accent_inactive_rgba = "rgba({accent.lstrip('#')}00)",
+  shadow_rgba = "rgba({bg.lstrip('#')}ee)",
+  rounding = {rounding},
+  gaps_in = {gaps_in},
+  gaps_out = {gaps_out},
+  border_size = {border_size},
+  window_active = {op_hypr.get('window_active', 0.98)},
+  window_inactive = {op_hypr.get('window_inactive', 0.98)},
+}}
+"""
+open(os.path.join(theme_dir,'hypr.lua'),'w').write(hypr_lua)
+
+# waybar colors css
+bar_bg = op_waybar.get('bar_bg', 0.25)
+tooltip_bg = op_waybar.get('tooltip_bg', 0.35)
+r,gv,b = hex_rgb(bg)
+waybar = f"""@define-color bg {bg};
+@define-color bg2 {bg2};
+@define-color bg3 {bg3};
+@define-color select {select};
+@define-color border {border};
+@define-color fg {fg};
+@define-color fg2 {fg2};
+@define-color accent {accent};
+@define-color red {red};
+@define-color green {green};
+@define-color yellow {yellow};
+@define-color blue {blue};
+@define-color magenta {magenta};
+@define-color orange {orange};
+@define-color cyan {cyan};
+
+@define-color bar_bg rgba({r}, {gv}, {b}, {bar_bg});
+@define-color tooltip_bg rgba({r}, {gv}, {b}, {tooltip_bg});
+"""
+open(os.path.join(theme_dir,'waybar-colors.css'),'w').write(waybar)
+
+# btop
+btop = f"""# Generated from palette.json
+theme[main_bg]="{bg3}"
+theme[main_fg]="{fg}"
+theme[title]="{fg}"
+theme[hi_fg]="{accent}"
+theme[selected_bg]="{select}"
+theme[selected_fg]="{fg}"
+theme[inactive_fg]="{fg2}"
+theme[graph_text]="{fg2}"
+theme[proc_misc]="{cyan}"
+theme[meter_bg]="{border}"
+theme[cpu_box]="{fg2}"
+theme[mem_box]="{fg2}"
+theme[net_box]="{fg2}"
+theme[proc_box]="{fg2}"
+theme[div_line]="{border}"
+theme[temp_start]="{cyan}"
+theme[temp_mid]="{accent}"
+theme[temp_end]="{red}"
+theme[cpu_start]="{fg}"
+theme[cpu_mid]="{fg}"
+theme[cpu_end]="{red}"
+theme[process_start]="{accent}"
+theme[process_mid]="{accent}"
+theme[process_end]="{cyan}"
+theme[free_start]="{red}"
+theme[free_mid]="{accent}"
+theme[free_end]="{green}"
+theme[cached_start]="{fg}"
+theme[cached_mid]="{fg}"
+theme[cached_end]="{fg}"
+theme[available_start]="{red}"
+theme[available_mid]="{accent}"
+theme[available_end]="{green}"
+theme[used_start]="{green}"
+theme[used_mid]="{accent}"
+theme[used_end]="{red}"
+theme[download_start]="{accent}"
+theme[download_mid]="{accent}"
+theme[download_end]="{cyan}"
+theme[upload_start]="{magenta}"
+theme[upload_mid]="{red}"
+theme[upload_end]="{red}"
+theme[proc_banner_bg]="{border}"
+theme[proc_banner_fg]="{fg}"
+theme[proc_pause_bg]="{border}"
+theme[proc_follow_bg]="{select}"
+theme[followed_bg]="{select}"
+theme[followed_fg]="{accent}"
+"""
+open(os.path.join(theme_dir,'btop.theme'),'w').write(btop)
+
+# yazi theme
+yazi = f"""[app]
+overall = {{ bg = "{bg2}" }}
+
+[mgr]
+cwd = {{ fg = "{fg}" }}
+hovered = {{ bg = "{border}" }}
+preview_hovered = {{ bg = "{border}" }}
+find_keyword = {{ fg = "{bg2}", bg = "{yellow}", bold = false }}
+find_position = {{ fg = "{fg}", bg = "{border}", bold = false }}
+marker_copied = {{ fg = "{green}", bg = "{green}" }}
+marker_cut = {{ fg = "{red}", bg = "{red}" }}
+marker_marked = {{ fg = "{magenta}", bg = "{magenta}" }}
+marker_selected = {{ fg = "{fg}", bg = "{select}" }}
+border_symbol = "│"
+border_style = {{ fg = "{border}" }}
+
+[tabs]
+active = {{ fg = "{fg}", bg = "{select}", bold = false }}
+inactive = {{ fg = "{fg2}", bg = "{bg}" }}
+sep_inner = {{ open = "", close = "" }}
+sep_outer = {{ open = "", close = "" }}
+
+[mode]
+normal_main = {{ fg = "{fg}", bg = "{border}", bold = false }}
+normal_alt = {{ fg = "{fg2}", bg = "{bg}" }}
+select_main = {{ fg = "{fg}", bg = "{select}", bold = false }}
+select_alt = {{ fg = "{fg2}", bg = "{bg}" }}
+unset_main = {{ fg = "{red}", bg = "{bg}", bold = false }}
+unset_alt = {{ fg = "{fg2}", bg = "{bg}" }}
+
+[indicator]
+parent = {{ fg = "{fg2}" }}
+current = {{ bg = "{select}", bold = false }}
+preview = {{ fg = "{fg2}" }}
+padding = {{ open = " ", close = " " }}
+
+[status]
+overall = {{ fg = "{fg2}", bg = "{bg}" }}
+sep_left = {{ open = "", close = "" }}
+sep_right = {{ open = "", close = "" }}
+progress_label = {{ fg = "{fg}", bold = false }}
+progress_normal = {{ fg = "{fg}", bg = "{border}" }}
+progress_error = {{ fg = "{red}", bg = "{border}" }}
+perm_sep = {{ fg = "{border}" }}
+perm_type = {{ fg = "{blue}" }}
+perm_read = {{ fg = "{yellow}" }}
+perm_write = {{ fg = "{red}" }}
+perm_exec = {{ fg = "{green}" }}
+
+[which]
+cols = 3
+mask = {{ bg = "{bg2}" }}
+cand = {{ fg = "{fg}" }}
+rest = {{ fg = "{fg2}" }}
+desc = {{ fg = "{fg2}" }}
+separator = "  "
+separator_style = {{ fg = "{border}" }}
+
+[confirm]
+border = {{ fg = "{border}" }}
+title = {{ fg = "{fg}" }}
+btn_yes = {{ fg = "{bg2}", bg = "{fg}", bold = false }}
+btn_no = {{ fg = "{fg2}", bg = "{border}" }}
+btn_labels = [ "  Yes  ", "  No  " ]
+
+[spot]
+border = {{ fg = "{border}" }}
+
+[notify]
+title_info = {{ fg = "{fg}" }}
+title_warn = {{ fg = "{yellow}" }}
+title_error = {{ fg = "{red}" }}
+icon_info = ""
+icon_warn = ""
+icon_error = ""
+
+[pick]
+border = {{ fg = "{border}" }}
+active = {{ fg = "{fg}", bg = "{select}" }}
+inactive = {{ fg = "{fg2}" }}
+
+[input]
+border = {{ fg = "{border}" }}
+title = {{ fg = "{fg}" }}
+value = {{ fg = "{fg}" }}
+selected = {{ bg = "{select}" }}
+
+[cmp]
+border = {{ fg = "{border}" }}
+active = {{ fg = "{fg}", bg = "{select}" }}
+inactive = {{ fg = "{fg2}" }}
+
+[tasks]
+border = {{ fg = "{border}" }}
+hovered = {{ bg = "{border}" }}
+
+[help]
+on = {{ fg = "{fg}" }}
+run = {{ fg = "{fg2}" }}
+desc = {{ fg = "{fg2}" }}
+hovered = {{ bg = "{border}" }}
+footer = {{ fg = "{fg2}", bg = "{bg2}" }}
+"""
+YAZI_TAIL = r"""[filetype]
+rules = [
+    { url = "*/", fg = "#dce5e5", bold = false },
+    { url = "*", fg = "#dce5e5" }
+]
+
+[icon]
+globs = []
+dirs = [
+    { name = ".config", text = "", fg = "#dce5e5" },
+    { name = ".git", text = "", fg = "#dce5e5" },
+    { name = ".github", text = "", fg = "#dce5e5" },
+    { name = "Desktop", text = "", fg = "#dce5e5" },
+    { name = "Development", text = "", fg = "#dce5e5" },
+    { name = "Documents", text = "", fg = "#dce5e5" },
+    { name = "Downloads", text = "", fg = "#dce5e5" },
+    { name = "Library", text = "", fg = "#dce5e5" },
+    { name = "Movies", text = "", fg = "#dce5e5" },
+    { name = "Music", text = "", fg = "#dce5e5" },
+    { name = "Pictures", text = "", fg = "#dce5e5" },
+    { name = "Public", text = "", fg = "#dce5e5" },
+    { name = "Videos", text = "", fg = "#dce5e5" },
+]
+files = [
+    { name = ".bash_profile", text = "", fg = "#5fc878" },
+    { name = ".bashrc", text = "", fg = "#5fc878" },
+    { name = ".git-blame-ignore-revs", text = "", fg = "#e66b80" },
+    { name = ".gitattributes", text = "", fg = "#e66b80" },
+    { name = ".gitconfig", text = "", fg = "#e66b80" },
+    { name = ".gitignore", text = "", fg = "#e66b80" },
+    { name = ".gitmodules", text = "", fg = "#e66b80" },
+    { name = ".vimrc", text = "", fg = "#5fc878" },
+    { name = ".zprofile", text = "", fg = "#5fc878" },
+    { name = ".zshenv", text = "", fg = "#5fc878" },
+    { name = ".zshrc", text = "", fg = "#5fc878" },
+    { name = "docker-compose.yml", text = "󰡨", fg = "#5aa6e6" },
+    { name = "docker-compose.yaml", text = "󰡨", fg = "#5aa6e6" },
+    { name = "dockerfile", text = "󰡨", fg = "#5aa6e6" },
+    { name = "license", text = "", fg = "#e4c56b" },
+    { name = "license.md", text = "", fg = "#e4c56b" },
+    { name = "makefile", text = "", fg = "#e4c56b" },
+    { name = "package.json", text = "", fg = "#5fc878" },
+    { name = "readme", text = "󰂺", fg = "#dce5e5" },
+    { name = "readme.md", text = "󰂺", fg = "#dce5e5" },
+    { name = "tsconfig.json", text = "", fg = "#5aa6e6" },
+]
+exts = [
+    { name = "sh", text = "", fg = "#5fc878" },
+    { name = "bash", text = "", fg = "#5fc878" },
+    { name = "zsh", text = "", fg = "#5fc878" },
+    { name = "fish", text = "", fg = "#5fc878" },
+    { name = "ps1", text = "󰨊", fg = "#5aa6e6" },
+
+    { name = "toml", text = "", fg = "#e4c56b" },
+    { name = "yaml", text = "", fg = "#e4c56b" },
+    { name = "yml", text = "", fg = "#e4c56b" },
+    { name = "json", text = "", fg = "#e4c56b" },
+    { name = "ini", text = "", fg = "#e4c56b" },
+    { name = "conf", text = "", fg = "#e4c56b" },
+
+    { name = "lua", text = "", fg = "#5aa6e6" },
+    { name = "py", text = "", fg = "#e4c56b" },
+    { name = "js", text = "", fg = "#e4c56b" },
+    { name = "ts", text = "", fg = "#5aa6e6" },
+    { name = "tsx", text = "", fg = "#5aa6e6" },
+    { name = "jsx", text = "", fg = "#5aa6e6" },
+    { name = "go", text = "", fg = "#5aa6e6" },
+    { name = "rs", text = "", fg = "#e66b80" },
+    { name = "c", text = "", fg = "#5aa6e6" },
+    { name = "cpp", text = "", fg = "#5aa6e6" },
+    { name = "cc", text = "", fg = "#5aa6e6" },
+    { name = "h", text = "", fg = "#b895de" },
+    { name = "hpp", text = "", fg = "#b895de" },
+    { name = "vim", text = "", fg = "#5fc878" },
+
+    { name = "css", text = "", fg = "#b895de" },
+    { name = "scss", text = "", fg = "#b895de" },
+    { name = "less", text = "", fg = "#b895de" },
+    { name = "html", text = "", fg = "#e66b80" },
+    { name = "htm", text = "", fg = "#e66b80" },
+
+    { name = "csv", text = "", fg = "#5fc878" },
+    { name = "md", text = "", fg = "#dce5e5" },
+    { name = "markdown", text = "", fg = "#dce5e5" },
+    { name = "txt", text = "󰈙", fg = "#626262" },
+    { name = "log", text = "󰌱", fg = "#626262" },
+
+    { name = "jpg", text = "", fg = "#eca25c" },
+    { name = "jpeg", text = "", fg = "#eca25c" },
+    { name = "png", text = "", fg = "#eca25c" },
+    { name = "gif", text = "", fg = "#eca25c" },
+    { name = "svg", text = "󰜡", fg = "#b895de" },
+    { name = "webp", text = "", fg = "#eca25c" },
+    { name = "ico", text = "", fg = "#eca25c" },
+    { name = "mp3", text = "", fg = "#b895de" },
+    { name = "mp4", text = "", fg = "#b895de" },
+    { name = "webm", text = "", fg = "#b895de" },
+    { name = "mkv", text = "", fg = "#b895de" },
+    { name = "mov", text = "", fg = "#b895de" },
+    { name = "wav", text = "", fg = "#b895de" },
+    { name = "flac", text = "", fg = "#b895de" },
+    { name = "ogg", text = "", fg = "#b895de" },
+
+    { name = "zip", text = "", fg = "#e66b80" },
+    { name = "tar", text = "", fg = "#e66b80" },
+    { name = "gz", text = "", fg = "#e66b80" },
+    { name = "tgz", text = "", fg = "#e66b80" },
+    { name = "bz2", text = "", fg = "#e66b80" },
+    { name = "xz", text = "", fg = "#e66b80" },
+    { name = "7z", text = "", fg = "#e66b80" },
+    { name = "rar", text = "", fg = "#e66b80" },
+    { name = "deb", text = "", fg = "#e66b80" },
+    { name = "rpm", text = "", fg = "#e66b80" },
+    { name = "iso", text = "", fg = "#e66b80" },
+
+    { name = "pdf", text = "", fg = "#eca25c" },
+    { name = "doc", text = "󰈬", fg = "#5aa6e6" },
+    { name = "docx", text = "󰈬", fg = "#5aa6e6" },
+    { name = "xls", text = "󰈛", fg = "#5fc878" },
+    { name = "xlsx", text = "󰈛", fg = "#5fc878" },
+    { name = "ppt", text = "󰈬", fg = "#e66b80" },
+    { name = "pptx", text = "󰈬", fg = "#e66b80" },
+    { name = "epub", text = "", fg = "#eca25c" },
+
+    { name = "ttf", text = "", fg = "#626262" },
+    { name = "otf", text = "", fg = "#626262" },
+    { name = "woff", text = "", fg = "#626262" },
+    { name = "woff2", text = "", fg = "#626262" },
+
+    { name = "git", text = "", fg = "#e66b80" },
+    { name = "sqlite", text = "", fg = "#5aa6e6" },
+    { name = "db", text = "", fg = "#5aa6e6" },
+    { name = "sql", text = "", fg = "#5aa6e6" },
+
+    { name = "exe", text = "", fg = "#5fc878" },
+    { name = "bin", text = "", fg = "#5fc878" },
+
+    { name = "lock", text = "", fg = "#626262" },
+]
+conds = [
+    { if = "orphan", text = "", fg = "#e66b80" },
+    { if = "link", text = "", fg = "#626262" },
+    { if = "block", text = "", fg = "#626262" },
+    { if = "char", text = "", fg = "#626262" },
+    { if = "fifo", text = "", fg = "#626262" },
+    { if = "sock", text = "", fg = "#626262" },
+    { if = "sticky", text = "", fg = "#e4c56b" },
+    { if = "dummy", text = "", fg = "#e66b80" },
+
+    { if = "dir", text = "", fg = "#dce5e5" },
+    { if = "exec", text = "", fg = "#5fc878" },
+    { if = "!dir", text = "", fg = "#626262" },
+]
+"""
+open(os.path.join(theme_dir,'yazi-theme.toml'),'w').write(yazi + "\n" + YAZI_TAIL)
+
+# dunst (full config generated)
+dunst = f"""[global]
+    width = 270
+    height = (60, 60)
+    origin = {dunst_origin}
+    offset = {dunst_offset}
+    scale = 0
+    notification_limit = 5
+    corner_radius = {dunst_radius}
+    frame_width = 1
+    frame_color = "{border}"
+    separator_color = "{border}"
+    separator_height = 0
+    padding = 8
+    horizontal_padding = 10
+    text_icon_padding = 8
+    icon_path = "/usr/share/icons/Adwaita/:/usr/share/icons/hicolor/:/usr/share/icons/breeze/:/usr/share/pixmaps/"
+    min_icon_size = 36
+    max_icon_size = 36
+    icon_position = left
+    icon_corner_radius = 0
+    gap_size = 2
+    font = Inter Variable 9
+    line_height = 0
+    markup = full
+    format = "<span foreground='{fg2}'>%a</span>\\n<b>%s</b>"
+    alignment = left
+    vertical_alignment = center
+    show_age_threshold = 60
+    word_wrap = yes
+    ellipsize = middle
+    ignore_newline = no
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = no
+    idle_threshold = 0
+    history_length = 30
+    dmenu = /usr/bin/rofi -dmenu -p dunst: -theme ~/.config/rofi/drun.rasi
+    browser = /usr/bin/xdg-open
+    always_run_script = true
+    title = Dunst
+    class = Dunst
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
+    highlight = "{accent}"
+    foreground = "{fg}"
+    background = "{bg}"
+    transparency = 0
+    progress_bar = true
+    progress_bar_height = 6
+    progress_bar_frame_width = 0
+    progress_bar_min_width = 100
+    progress_bar_max_width = 180
+    progress_bar_corner_radius = 0
+    progress_bar_corners = all
+    layer = top
+    anchor = bottom-right
+    follow = none
+    sticky_history = yes
+    indicate_hidden = yes
+    shrink = no
+    show_actions = yes
+    enable_recursive_icon_lookup = true
+
+[urgency_low]
+    background = "{bg}"
+    foreground = "{fg}"
+    frame_color = "{border}"
+    highlight = "{accent}"
+    timeout = 2
+
+[urgency_normal]
+    background = "{bg}"
+    foreground = "{fg}"
+    frame_color = "{border}"
+    highlight = "{accent}"
+    timeout = 3
+
+[urgency_critical]
+    background = "{bg}"
+    foreground = "{fg}"
+    frame_color = "{border}"
+    highlight = "{accent}"
+    timeout = 4.5
+"""
+open(os.path.join(theme_dir,'dunstrc'),'w').write(dunst)
+
+
+# waybar style (full)
+bar_bg = op_waybar.get('bar_bg', 0.25)
+tooltip_bg = op_waybar.get('tooltip_bg', 0.35)
+r,gv,b = hex_rgb(bg)
+waybar_style = f'''* {{
+    font-family: "Inter Variable", "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}}
+
+window#waybar {{
+    background: rgba({r}, {gv}, {b}, {bar_bg});
+    color: {fg};
+    border-radius: 0;
+    border: none;
+}}
+
+window#waybar > box {{
+    padding: 0;
+}}
+
+#workspaces {{
+    background: transparent;
+    border-radius: 0;
+    padding: 0 4px;
+    margin: 0;
+}}
+
+#workspaces button {{
+    padding: 0 7px;
+    margin: 0;
+    color: {fg};
+    background: transparent;
+    min-width: 0;
+    border: none;
+    box-shadow: none;
+    font-weight: 500;
+}}
+
+#workspaces button.empty {{
+    color: {fg2};
+}}
+
+#workspaces button.active {{
+    background: transparent;
+    color: {fg};
+    font-weight: 500;
+    font-size: 11px;
+}}
+
+#workspaces button:hover {{
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    text-shadow: none;
+    color: {fg};
+}}
+
+#clock {{
+    background: transparent;
+    border-radius: 0;
+    padding: 0 18px;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+}}
+
+#pulseaudio,
+#cpu,
+#memory,
+#network,
+#bluetooth,
+#custom-mic {{
+    background: transparent;
+    padding: 0 4px;
+    margin: 0;
+    color: {fg};
+    font-weight: 500;
+    min-width: 28px;
+    font-size: 16px;
+    border-radius: 0;
+    transition: color 150ms ease;
+}}
+
+#pulseaudio {{
+    border-radius: 0;
+    margin: 0;
+    padding: 0 4px;
+}}
+
+#custom-nowplaying {{
+    background: transparent;
+    margin: 0;
+    padding: 0 4px;
+    color: {fg};
+    font-weight: 500;
+    border-radius: 0;
+}}
+
+#network {{
+    border-radius: 0;
+    margin: 0;
+    padding: 0 4px;
+}}
+
+#bluetooth {{
+    border-radius: 0;
+    margin: 0;
+    padding: 0 4px;
+}}
+
+#custom-mic {{
+    border-radius: 0;
+    margin: 0;
+    padding: 0 4px;
+    min-width: 28px;
+}}
+
+#pulseaudio:hover,
+#cpu:hover,
+#memory:hover,
+#network:hover,
+#bluetooth:hover,
+#custom-mic:hover {{
+    color: {fg};
+}}
+
+#pulseaudio.muted {{
+    color: {fg2};
+}}
+
+#custom-mic.muted {{
+    color: {red};
+}}
+
+#custom-mic.low {{
+    color: {yellow};
+}}
+
+#cpu.warning,
+#memory.warning {{
+    color: {yellow};
+}}
+
+#cpu.critical,
+#memory.critical {{
+    color: {red};
+}}
+
+#network.disconnected {{
+    color: {red};
+}}
+
+#bluetooth.off,
+#bluetooth.disabled,
+#bluetooth.no-controller {{
+    color: {fg2};
+}}
+
+#bluetooth.connected {{
+    color: {fg};
+}}
+
+#language {{
+    background: transparent;
+    padding: 0 4px;
+    margin: 0 8px 0 0;
+    color: {fg};
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    min-width: 28px;
+}}
+
+#language:hover {{
+    color: {fg};
+}}
+
+#language.es {{
+    color: {fg2};
+}}
+
+#custom-power {{
+    background: transparent;
+    color: {fg};
+    padding: 0 8px;
+    margin: 0 0 0 8px;
+    border-radius: 0;
+    font-weight: 500;
+    font-size: 16px;
+    min-width: 20px;
+    transition: color 150ms ease;
+}}
+
+#custom-power:hover {{
+    color: {fg};
+}}
+
+tooltip {{
+    background: rgba({r}, {gv}, {b}, {tooltip_bg});
+    border: none;
+    border-radius: 10px;
+    padding: 6px 10px;
+}}
+
+tooltip label {{
+    color: {fg};
+    font-family: "Inter Variable", "JetBrainsMono Nerd Font", monospace;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}}
+'''
+open(os.path.join(theme_dir,'waybar-style.css'),'w').write(waybar_style)
+
+print('rendered', theme_dir)
+

@@ -1,0 +1,46 @@
+{
+  "name": "pria",
+  "style": {
+    "hyprland": {
+      "rounding": 8,
+      "gaps_in": 6,
+      "gaps_out": 12,
+      "border_size": 1
+    },
+    "dunst": {
+      "corner_radius": 8,
+      "origin": "bottom-right",
+      "offset": "(0, 0)"
+    },
+    "rofi": {
+      "radius": 16
+    }
+  },
+  "ui": {
+    "bg": "#1b1b1b",
+    "bg2": "#161616",
+    "bg3": "#181a1c",
+    "select": "#303030",
+    "border": "#2a2a2a",
+    "fg": "#dce5e5",
+    "fg2": "#626262",
+    "accent": "#a1deea",
+    "red": "#e87777",
+    "green": "#5fc878",
+    "yellow": "#e4c56b",
+    "blue": "#5aa6e6",
+    "magenta": "#b895de",
+    "orange": "#eca25c",
+    "cyan": "#5fd3bb"
+  },
+  "opacity": {
+    "waybar": {
+      "bar_bg": 0.25,
+      "tooltip_bg": 0.35
+    },
+    "hyprland": {
+      "window_active": 0.98,
+      "window_inactive": 0.98
+    }
+  }
+}

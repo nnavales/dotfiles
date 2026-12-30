@@ -10,7 +10,7 @@ configuration {
 * {
   background-color: transparent;
   text-color: @fg;
-  font: "GeistMono Nerd Font Medium 11";
+  font: "Inter Variable Medium 11";
   spacing: 0;
 }
 
@@ -19,7 +19,7 @@ window {
   background-color: @bg-alt;
   border: 1px solid;
   border-color: @border;
-  border-radius: 8px;
+  border-radius: @radius;
   padding: 0;
   width: 360px;
   location: center;
@@ -41,7 +41,7 @@ inputbar {
   background-color: @bg;
   border: 1px solid;
   border-color: @border;
-  border-radius: 8px;
+  border-radius: @radius;
   margin: 0;
   children: [ prompt, entry ];
 }
@@ -49,7 +49,7 @@ inputbar {
 prompt {
   enabled: true;
   text-color: @fg-muted;
-  font: "GeistMono Nerd Font 12";
+  font: "JetBrainsMono Nerd Font 12";
   vertical-align: 0.5;
 }
 
@@ -93,7 +93,7 @@ element {
   padding: 10px 14px;
   spacing: 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: @radius;
   background-color: transparent;
   text-color: @fg;
   orientation: horizontal;

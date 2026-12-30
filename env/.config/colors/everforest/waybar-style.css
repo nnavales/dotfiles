@@ -1,0 +1,210 @@
+* {
+    font-family: "Inter Variable", "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(45, 53, 59, 0.25);
+    color: #d3c6aa;
+    border-radius: 0;
+    border: none;
+}
+
+window#waybar > box {
+    padding: 0;
+}
+
+#workspaces {
+    background: transparent;
+    border-radius: 0;
+    padding: 0 4px;
+    margin: 0;
+}
+
+#workspaces button {
+    padding: 0 7px;
+    margin: 0;
+    color: #d3c6aa;
+    background: transparent;
+    min-width: 0;
+    border: none;
+    box-shadow: none;
+    font-weight: 500;
+}
+
+#workspaces button.empty {
+    color: #888578;
+}
+
+#workspaces button.active {
+    background: transparent;
+    color: #d3c6aa;
+    font-weight: 500;
+    font-size: 11px;
+}
+
+#workspaces button:hover {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    text-shadow: none;
+    color: #d3c6aa;
+}
+
+#clock {
+    background: transparent;
+    border-radius: 0;
+    padding: 0 18px;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+}
+
+#pulseaudio,
+#cpu,
+#memory,
+#network,
+#bluetooth,
+#custom-mic {
+    background: transparent;
+    padding: 0 4px;
+    margin: 0;
+    color: #d3c6aa;
+    font-weight: 500;
+    min-width: 28px;
+    font-size: 16px;
+    border-radius: 0;
+    transition: color 150ms ease;
+}
+
+#pulseaudio {
+    border-radius: 0;
+    margin: 0;
+    padding: 0 4px;
+}
+
+#custom-nowplaying {
+    background: transparent;
+    margin: 0;
+    padding: 0 4px;
+    color: #d3c6aa;
+    font-weight: 500;
+    border-radius: 0;
+}
+
+#network {
+    border-radius: 0;
+    margin: 0;
+    padding: 0 4px;
+}
+
+#bluetooth {
+    border-radius: 0;
+    margin: 0;
+    padding: 0 4px;
+}
+
+#custom-mic {
+    border-radius: 0;
+    margin: 0;
+    padding: 0 4px;
+    min-width: 28px;
+}
+
+#pulseaudio:hover,
+#cpu:hover,
+#memory:hover,
+#network:hover,
+#bluetooth:hover,
+#custom-mic:hover {
+    color: #d3c6aa;
+}
+
+#pulseaudio.muted {
+    color: #888578;
+}
+
+#custom-mic.muted {
+    color: #e67e80;
+}
+
+#custom-mic.low {
+    color: #dbbc7f;
+}
+
+#cpu.warning,
+#memory.warning {
+    color: #dbbc7f;
+}
+
+#cpu.critical,
+#memory.critical {
+    color: #e67e80;
+}
+
+#network.disconnected {
+    color: #e67e80;
+}
+
+#bluetooth.off,
+#bluetooth.disabled,
+#bluetooth.no-controller {
+    color: #888578;
+}
+
+#bluetooth.connected {
+    color: #d3c6aa;
+}
+
+#language {
+    background: transparent;
+    padding: 0 4px;
+    margin: 0 8px 0 0;
+    color: #d3c6aa;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    min-width: 28px;
+}
+
+#language:hover {
+    color: #d3c6aa;
+}
+
+#language.es {
+    color: #888578;
+}
+
+#custom-power {
+    background: transparent;
+    color: #d3c6aa;
+    padding: 0 8px;
+    margin: 0 0 0 8px;
+    border-radius: 0;
+    font-weight: 500;
+    font-size: 16px;
+    min-width: 20px;
+    transition: color 150ms ease;
+}
+
+#custom-power:hover {
+    color: #d3c6aa;
+}
+
+tooltip {
+    background: rgba(45, 53, 59, 0.35);
+    border: none;
+    border-radius: 10px;
+    padding: 6px 10px;
+}
+
+tooltip label {
+    color: #d3c6aa;
+    font-family: "Inter Variable", "JetBrainsMono Nerd Font", monospace;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}

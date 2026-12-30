@@ -1,0 +1,46 @@
+{
+  "name": "catppuccin",
+  "style": {
+    "hyprland": {
+      "rounding": 8,
+      "gaps_in": 6,
+      "gaps_out": 12,
+      "border_size": 1
+    },
+    "dunst": {
+      "corner_radius": 8,
+      "origin": "bottom-right",
+      "offset": "(0, 0)"
+    },
+    "rofi": {
+      "radius": 8
+    }
+  },
+  "ui": {
+    "bg": "#1e1e2e",
+    "bg2": "#1b1b29",
+    "bg3": "#1d1d2c",
+    "select": "#f5e0dc",
+    "border": "#333446",
+    "fg": "#cdd6f4",
+    "fg2": "#7e839b",
+    "accent": "#f5e0dc",
+    "red": "#f38ba8",
+    "green": "#a6e3a1",
+    "yellow": "#f9e2af",
+    "blue": "#89b4fa",
+    "magenta": "#f5c2e7",
+    "orange": "#f9e2af",
+    "cyan": "#94e2d5"
+  },
+  "opacity": {
+    "waybar": {
+      "bar_bg": 0.25,
+      "tooltip_bg": 0.35
+    },
+    "hyprland": {
+      "window_active": 0.98,
+      "window_inactive": 0.98
+    }
+  }
+}

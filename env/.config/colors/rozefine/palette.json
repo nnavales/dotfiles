@@ -1,0 +1,46 @@
+{
+  "name": "rozefine",
+  "style": {
+    "hyprland": {
+      "rounding": 8,
+      "gaps_in": 6,
+      "gaps_out": 12,
+      "border_size": 1
+    },
+    "dunst": {
+      "corner_radius": 8,
+      "origin": "bottom-right",
+      "offset": "(0, 0)"
+    },
+    "rofi": {
+      "radius": 8
+    }
+  },
+  "ui": {
+    "bg": "#181a1c",
+    "bg2": "#161719",
+    "bg3": "#17191b",
+    "select": "#33383c",
+    "border": "#313436",
+    "fg": "#e9f2f2",
+    "fg2": "#8b9192",
+    "accent": "#ebc56c",
+    "red": "#f07e9f",
+    "green": "#4fa3c0",
+    "yellow": "#ebc56c",
+    "blue": "#aee6f0",
+    "magenta": "#c1a9e8",
+    "orange": "#ebc56c",
+    "cyan": "#f2a49e"
+  },
+  "opacity": {
+    "waybar": {
+      "bar_bg": 0.25,
+      "tooltip_bg": 0.35
+    },
+    "hyprland": {
+      "window_active": 0.98,
+      "window_inactive": 0.98
+    }
+  }
+}

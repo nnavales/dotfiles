@@ -25,16 +25,16 @@ mkdir -p "$FONT_DIR"
 NF_VERSION="v3.5.1"
 NF_BASE="https://github.com/ryanoasis/nerd-fonts/releases/download/$NF_VERSION"
 
-for font in GeistMono JetBrainsMono; do
+for font in JetBrainsMono; do
     zip="$TMPDIR/$font.zip"
     curl -Lo "$zip" "$NF_BASE/$font.zip"
-    # GeistMono must land in GeistMonoNF/ (sddm install copies that dir).
-    if [[ "$font" == "GeistMono" ]]; then
-        dest="$FONT_DIR/GeistMonoNF"
-    else
-        dest="$FONT_DIR/$font"
-    fi
-    unzip -o "$zip" -d "$dest"
+    unzip -o "$zip" -d "$FONT_DIR/$font"
 done
+
+INTER_VERSION="4.1"
+inter_zip="$TMPDIR/Inter-$INTER_VERSION.zip"
+curl -Lo "$inter_zip" "https://github.com/rsms/inter/releases/download/v$INTER_VERSION/Inter-$INTER_VERSION.zip"
+mkdir -p "$FONT_DIR/Inter"
+unzip -oj "$inter_zip" "InterVariable*.ttf" -d "$FONT_DIR/Inter"
 
 fc-cache -f

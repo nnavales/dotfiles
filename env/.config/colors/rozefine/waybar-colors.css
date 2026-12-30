@@ -1,0 +1,18 @@
+@define-color bg #181a1c;
+@define-color bg2 #161719;
+@define-color bg3 #17191b;
+@define-color select #33383c;
+@define-color border #313436;
+@define-color fg #e9f2f2;
+@define-color fg2 #8b9192;
+@define-color accent #ebc56c;
+@define-color red #f07e9f;
+@define-color green #4fa3c0;
+@define-color yellow #ebc56c;
+@define-color blue #aee6f0;
+@define-color magenta #c1a9e8;
+@define-color orange #ebc56c;
+@define-color cyan #f2a49e;
+
+@define-color bar_bg rgba(24, 26, 28, 0.25);
+@define-color tooltip_bg rgba(24, 26, 28, 0.35);

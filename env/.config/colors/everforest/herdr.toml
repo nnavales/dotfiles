@@ -1,0 +1,27 @@
+[theme]
+name = "terminal"
+
+[theme.custom]
+overlay0       = "#4F585E"
+subtext0       = "#989383"
+text           = "#D3C6AA"
+accent         = "#E69875"
+
+sidebar_bg     = "#293036"
+active_row_bg  = "#403741"
+selection_bg   = "#543A48"
+
+panel_bg       = "#293036"
+surface0       = "#293036"
+overlay1       = "#4F585E"
+
+surface1       = "#543A48"
+surface_dim    = "#293036"
+
+green          = "#B4C993"
+yellow         = "#D699B6"
+teal           = "#A7C080"
+red            = "#EC9E9F"
+mauve          = "#E69875"
+blue           = "#7FBBB3"
+peach          = "#DBBC7F"

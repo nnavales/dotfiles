@@ -1,0 +1,17 @@
+return {
+  bg = "#1f1f28",
+  bg2 = "#1c1c24",
+  fg = "#dcd7ba",
+  accent = "#72a7bc",
+  border = "#36353a",
+  red = "#c34043",
+  accent_rgba = "rgba(72a7bcff)",
+  accent_inactive_rgba = "rgba(72a7bc00)",
+  shadow_rgba = "rgba(1f1f28ee)",
+  rounding = 8,
+  gaps_in = 6,
+  gaps_out = 12,
+  border_size = 1,
+  window_active = 0.98,
+  window_inactive = 0.98,
+}

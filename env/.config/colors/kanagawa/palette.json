@@ -1,0 +1,46 @@
+{
+  "name": "kanagawa",
+  "style": {
+    "hyprland": {
+      "rounding": 8,
+      "gaps_in": 6,
+      "gaps_out": 12,
+      "border_size": 1
+    },
+    "dunst": {
+      "corner_radius": 8,
+      "origin": "bottom-right",
+      "offset": "(0, 0)"
+    },
+    "rofi": {
+      "radius": 8
+    }
+  },
+  "ui": {
+    "bg": "#1f1f28",
+    "bg2": "#1c1c24",
+    "bg3": "#1e1e26",
+    "select": "#2d4f67",
+    "border": "#36353a",
+    "fg": "#dcd7ba",
+    "fg2": "#878478",
+    "accent": "#72a7bc",
+    "red": "#c34043",
+    "green": "#76946a",
+    "yellow": "#c0a36e",
+    "blue": "#7e9cd8",
+    "magenta": "#957fb8",
+    "orange": "#ffa066",
+    "cyan": "#6a9589"
+  },
+  "opacity": {
+    "waybar": {
+      "bar_bg": 0.25,
+      "tooltip_bg": 0.35
+    },
+    "hyprland": {
+      "window_active": 0.98,
+      "window_inactive": 0.98
+    }
+  }
+}

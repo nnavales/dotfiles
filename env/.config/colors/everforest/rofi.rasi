@@ -1,0 +1,12 @@
+* {
+  bg:           #2d353b;
+  bg-alt:       #283035;
+  bg-selected:  #543a48;
+  fg:           #d3c6aa;
+  fg-muted:     #888578;
+  border:       #414648;
+  cyan:         #e69875;
+  red:          #e67e80;
+  radius:       8px;
+  radius-sm:    4px;
+}
