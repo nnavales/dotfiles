@@ -9,4 +9,7 @@
   red:          #e66b80;
   radius:       8px;
   radius-sm:    4px;
+  width:        360px;
+  lines:        8;
+  font-size:    11px;
 }

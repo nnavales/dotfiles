@@ -21,7 +21,7 @@ window {
   border-color: @border;
   border-radius: @radius;
   padding: 0;
-  width: 360px;
+  width: @width;
   location: center;
   anchor: center;
   y-offset: 0;
@@ -82,7 +82,7 @@ textbox {
 listview {
   padding: 2px;
   spacing: 4px;
-  lines: 8;
+  lines: @lines;
   fixed-height: true;
   scrollbar: false;
   border: 0;

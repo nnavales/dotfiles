@@ -1,17 +1,17 @@
 [global]
-    width = 270
-    height = (60, 60)
-    origin = bottom-right
+    width = 240
+    height = (50, 50)
+    origin = bottom-left
     offset = (0, 0)
     scale = 0
     notification_limit = 5
-    corner_radius = 8
-    frame_width = 1
-    frame_color = "#2a2a2a"
-    separator_color = "#2a2a2a"
+    corner_radius = 0
+    frame_width = 0
+    frame_color = "#2a2a2a4c"
+    separator_color = "#2a2a2a4c"
     separator_height = 0
     padding = 8
-    horizontal_padding = 10
+    horizontal_padding = 8
     text_icon_padding = 8
     icon_path = "/usr/share/icons/Adwaita/:/usr/share/icons/hicolor/:/usr/share/icons/breeze/:/usr/share/pixmaps/"
     min_icon_size = 36
@@ -19,7 +19,7 @@
     icon_position = left
     icon_corner_radius = 0
     gap_size = 2
-    font = Inter Variable 9
+    font = Inter Variable 8
     line_height = 0
     markup = full
     format = "<span foreground='#626262'>%a</span>\n<b>%s</b>"
@@ -44,7 +44,7 @@
     mouse_right_click = close_all
     highlight = "#a1deea"
     foreground = "#dce5e5"
-    background = "#1b1b1b"
+    background = "#1b1b1b4c"
     transparency = 0
     progress_bar = true
     progress_bar_height = 6
@@ -63,22 +63,22 @@
     enable_recursive_icon_lookup = true
 
 [urgency_low]
-    background = "#1b1b1b"
+    background = "#1b1b1b4c"
     foreground = "#dce5e5"
-    frame_color = "#2a2a2a"
+    frame_color = "#2a2a2a4c"
     highlight = "#a1deea"
     timeout = 2
 
 [urgency_normal]
-    background = "#1b1b1b"
+    background = "#1b1b1b4c"
     foreground = "#dce5e5"
-    frame_color = "#2a2a2a"
+    frame_color = "#2a2a2a4c"
     highlight = "#a1deea"
     timeout = 3
 
 [urgency_critical]
-    background = "#1b1b1b"
+    background = "#1b1b1b4c"
     foreground = "#dce5e5"
-    frame_color = "#2a2a2a"
+    frame_color = "#2a2a2a4c"
     highlight = "#a1deea"
     timeout = 4.5

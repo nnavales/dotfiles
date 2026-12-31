@@ -22,7 +22,17 @@ border_size = hy.get('border_size', 1)
 dunst_radius = du.get('corner_radius', 0)
 dunst_origin = du.get('origin', 'bottom-right')
 dunst_offset = du.get('offset', '(0, 0)')
+dunst_width = du.get('width', 270)
+dunst_height = du.get('height', '(60, 60)')
+dunst_padding = du.get('padding', 8)
+dunst_horizontal_padding = du.get('horizontal_padding', 10)
+dunst_frame_width = du.get('frame_width', 1)
+dunst_font_size = du.get('font_size', 9)
+dunst_transparency = du.get('transparency', 0)
 rofi_radius = ro.get('radius', 10)
+rofi_width = ro.get('width', 360)
+rofi_lines = ro.get('lines', 8)
+rofi_font_size = ro.get('font_size', 11)
 
 def g(k, default=''):
     return ui.get(k, default)
@@ -55,6 +65,9 @@ rofi = f"""* {{
   red:          {red};
   radius:       {rofi_radius}px;
   radius-sm:    {max(0, rofi_radius - 4)}px;
+  width:        {rofi_width}px;
+  lines:        {rofi_lines};
+  font-size:    {rofi_font_size}px;
 }}
 """
 open(os.path.join(theme_dir,'rofi.rasi'),'w').write(rofi)
@@ -439,20 +452,28 @@ conds = [
 open(os.path.join(theme_dir,'yazi-theme.toml'),'w').write(yazi + "\n" + YAZI_TAIL)
 
 # dunst (full config generated)
+dunst_bg = bg
+dunst_frame = border
+if dunst_transparency > 0:
+    alpha = max(0, min(100, 100 - int(dunst_transparency)))
+    ahex = format(round(alpha * 255 / 100), '02x')
+    dunst_bg = f'{bg}{ahex}'
+    dunst_frame = f'{border}{ahex}'
+
 dunst = f"""[global]
-    width = 270
-    height = (60, 60)
+    width = {dunst_width}
+    height = {dunst_height}
     origin = {dunst_origin}
     offset = {dunst_offset}
     scale = 0
     notification_limit = 5
     corner_radius = {dunst_radius}
-    frame_width = 1
-    frame_color = "{border}"
-    separator_color = "{border}"
+    frame_width = {dunst_frame_width}
+    frame_color = "{dunst_frame}"
+    separator_color = "{dunst_frame}"
     separator_height = 0
-    padding = 8
-    horizontal_padding = 10
+    padding = {dunst_padding}
+    horizontal_padding = {dunst_horizontal_padding}
     text_icon_padding = 8
     icon_path = "/usr/share/icons/Adwaita/:/usr/share/icons/hicolor/:/usr/share/icons/breeze/:/usr/share/pixmaps/"
     min_icon_size = 36
@@ -460,7 +481,7 @@ dunst = f"""[global]
     icon_position = left
     icon_corner_radius = 0
     gap_size = 2
-    font = Inter Variable 9
+    font = Inter Variable {dunst_font_size}
     line_height = 0
     markup = full
     format = "<span foreground='{fg2}'>%a</span>\\n<b>%s</b>"
@@ -485,7 +506,7 @@ dunst = f"""[global]
     mouse_right_click = close_all
     highlight = "{accent}"
     foreground = "{fg}"
-    background = "{bg}"
+    background = "{dunst_bg}"
     transparency = 0
     progress_bar = true
     progress_bar_height = 6
@@ -504,23 +525,23 @@ dunst = f"""[global]
     enable_recursive_icon_lookup = true
 
 [urgency_low]
-    background = "{bg}"
+    background = "{dunst_bg}"
     foreground = "{fg}"
-    frame_color = "{border}"
+    frame_color = "{dunst_frame}"
     highlight = "{accent}"
     timeout = 2
 
 [urgency_normal]
-    background = "{bg}"
+    background = "{dunst_bg}"
     foreground = "{fg}"
-    frame_color = "{border}"
+    frame_color = "{dunst_frame}"
     highlight = "{accent}"
     timeout = 3
 
 [urgency_critical]
-    background = "{bg}"
+    background = "{dunst_bg}"
     foreground = "{fg}"
-    frame_color = "{border}"
+    frame_color = "{dunst_frame}"
     highlight = "{accent}"
     timeout = 4.5
 """

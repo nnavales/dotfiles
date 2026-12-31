@@ -41,3 +41,13 @@ phone/termux/home/**/*.ttf
 # Wallpapers: live in their own repo (nnavales/wallpapers), cloned to
 # ~/.local/share/wallpapers.
 env/.local/share/wallpapers/
+
+# Generated theme files (rendered by theme-render from palette.json)
+env/.config/colors/*/rofi.rasi
+env/.config/colors/*/hypr.conf
+env/.config/colors/*/hypr.lua
+env/.config/colors/*/waybar-colors.css
+env/.config/colors/*/waybar-style.css
+env/.config/colors/*/dunstrc
+env/.config/colors/*/yazi-theme.toml
+env/.config/colors/*/btop.theme
